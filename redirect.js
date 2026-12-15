@@ -58,8 +58,8 @@
     twitter: "https://x.com/mohnoor94",
     sof: "https://stackoverflow.com/users/2847543/mohammad-noor",
     stackoverflow: "https://stackoverflow.com/users/2847543/mohammad-noor",
-    email: "mailto:moh.noor94@gmail.com",
-    mail: "mailto:moh.noor94@gmail.com",
+    email: "mailto:hi@bynoor.io",
+    mail: "mailto:hi@bynoor.io",
 
     // Legacy backwards-compatible slugs (kept active, omitted from homepage)
     "tech-job": "https://present.bynoor.io/tech-job/",
