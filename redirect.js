@@ -50,7 +50,7 @@
     in: "https://www.linkedin.com/in/mohnoor94",
     github: "https://github.com/mohnoor94",
     gh: "https://github.com/mohnoor94",
-    noorguru: "https://github.com/NoorGuru",
+    bynoorio: "https://github.com/bynoorio",
     gobanana: "https://github.com/GoBanana-io",
     ig: "https://www.instagram.com/bynoor.io",
     instagram: "https://www.instagram.com/bynoor.io",
@@ -62,6 +62,7 @@
     mail: "mailto:hi@bynoor.io",
 
     // Legacy backwards-compatible slugs (kept active, omitted from homepage)
+    noorguru: "https://github.com/bynoorio",
     "tech-job": "https://present.bynoor.io/tech-job/",
     "youtube-main": "https://www.youtube.com/c/MohammadNoorAbuKhleif",
     apps: "https://play.google.com/store/apps/dev?id=6213463466804826025",
@@ -85,7 +86,7 @@
     { slug: "card", label: "Save contact card (.vcf)", url: REDIRECTS.card },
     { slug: "linkedin", label: "LinkedIn", url: REDIRECTS.linkedin },
     { slug: "github", label: "GitHub (@mohnoor94)", url: REDIRECTS.github },
-    { slug: "noorguru", label: "NoorGuru Product Lab", url: REDIRECTS.noorguru },
+    { slug: "bynoorio", label: "bynoorio Product Lab", url: REDIRECTS.bynoorio },
     { slug: "gobanana", label: "GoBanana-io AI Tooling", url: REDIRECTS.gobanana },
     { slug: "ig", label: "Instagram (@bynoor.io)", url: REDIRECTS.ig },
     { slug: "x", label: "X (@mohnoor94)", url: REDIRECTS.x },
