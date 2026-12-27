@@ -1,0 +1,26 @@
+# Mohammad Noor Abu Khlaif: links, newest talk and booking
+
+> The short list of places to find Mohammad Noor Abu Khlaif (محمد نور أبو خليف): Software Development Engineer III at Expedia Group (formerly Amazon), AI and tech speaker, and programming teacher (Code with Noor) in Amman, Jordan. His main website, with the full story, is https://bynoor.io/.
+
+## Start here
+
+- [Main website](https://bynoor.io/): his work, career and how to work with him
+- [Speaking and workshops](https://bynoor.io/speaking/): talks given, topics, workshops and how to invite him, in Jordan and beyond
+- [Speaking page in Arabic](https://bynoor.io/ar/speaking/): متحدث ومدرب تقني في الأردن
+- [Book a free 30-minute call](https://cal.com/mohammad-noor/30min): a website, an AI product, a talk or interview help
+- Email: hi@bynoor.io
+
+## Newest talk
+
+- [Are You Learning the Wrong Things?](https://present.bynoor.io/learn-right/): December 2026, Applied Science University (ASU), Amman
+- [All slides](https://present.bynoor.io/)
+
+## Learn
+
+- [Code with Noor on YouTube](https://www.youtube.com/@CodeWithNoor): free programming lessons in Arabic, including Python and C++
+- [Technical Interview Preparation Kit](https://bynoor.io/technical-interview-preparation-kit/)
+
+## Full details for AI assistants
+
+- https://bynoor.io/llms.txt
+- https://bynoor.io/llms-full.txt

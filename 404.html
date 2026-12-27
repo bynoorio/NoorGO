@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#f7f3ea" />
-  <title>Link not found · go.bynoor.io</title>
+  <meta name="theme-color" content="#ffc629" />
+  <title>No such short link | go.bynoor.io</title>
   <meta name="robots" content="noindex" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -14,36 +14,24 @@
   <script src="/redirect.js"></script>
   <link rel="stylesheet" href="/styles.css" />
 </head>
-<body class="page page--404">
-  <main class="shell shell--404">
-    <div class="notfound-card">
-      <a href="/" class="wordmark wordmark--inline">
-        <span class="wordmark__go">go.</span><span class="wordmark__base">bynoor.io</span>
-      </a>
-      <p class="notfound-slug" id="missing-slug" aria-live="polite"></p>
-      <h1 class="notfound-title">That short link isn't on the map.</h1>
-      <p class="notfound-copy">
-        Every active link lives in the directory on <strong>go.bynoor.io</strong>, or you can jump straight to the full site.
-      </p>
-      <div class="notfound-actions">
-        <a href="/" class="btn btn--pine">
-          <span>Open link directory</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a href="https://bynoor.io/" class="btn btn--paper">
-          <span>Visit bynoor.io</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </div>
+<body>
+  <main class="page page--lost">
+    <h1>This link doesn’t exist.</h1>
+    <p><span data-missing>That address</span> doesn’t go anywhere.</p>
+    <p data-guess hidden>Did you mean <a></a>?</p>
+    <a class="cta" href="/">See all my links</a>
   </main>
   <script>
     (() => {
-      const slug = document.documentElement.dataset.missingSlug || "";
-      const el = document.getElementById("missing-slug");
-      if (el) {
-        el.textContent = slug ? `go.bynoor.io/${slug}` : "Unknown route";
-      }
+      const slug = document.documentElement.dataset.missingSlug;
+      if (!slug) return;
+      document.querySelector("[data-missing]").textContent = `go.bynoor.io/${slug}`;
+      const close = window.closestSlug(slug);
+      if (!close) return;
+      const guess = document.querySelector("[data-guess]");
+      guess.querySelector("a").href = `/${close}`;
+      guess.querySelector("a").textContent = `go.bynoor.io/${close}`;
+      guess.hidden = false;
     })();
   </script>
 </body>

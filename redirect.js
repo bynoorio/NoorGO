@@ -9,13 +9,19 @@
     cal: "https://cal.com/mohammad-noor",
     call: "https://cal.com/mohammad-noor",
     meet: "https://cal.com/mohammad-noor",
+    speak: "https://bynoor.io/speaking/",
+    speaking: "https://bynoor.io/speaking/",
     resume: "https://bynoor.io/mohammad-noor-abu-khlaif-software-engineer-resume.pdf",
     cv: "https://bynoor.io/mohammad-noor-abu-khlaif-software-engineer-resume.pdf",
     card: "/noor.vcf",
     vcard: "/noor.vcf",
     contact: "/noor.vcf",
 
-    // Presentations & talks
+    // Presentations & talks. Point new, latest and talk at the newest one
+    new: "https://present.bynoor.io/learn-right/",
+    latest: "https://present.bynoor.io/learn-right/",
+    talk: "https://present.bynoor.io/learn-right/",
+    "learn-right": "https://present.bynoor.io/learn-right/",
     "ai-swe": "https://present.bynoor.io/ai-swe-2026/",
     ai: "https://present.bynoor.io/ai-swe-2026/",
     interview: "https://present.bynoor.io/interview/",
@@ -26,10 +32,10 @@
     kit: "https://bynoor.io/technical-interview-preparation-kit/",
     prep: "https://bynoor.io/technical-interview-preparation-kit/",
     "interview-kit": "https://bynoor.io/technical-interview-preparation-kit/",
-    youtube: "https://www.youtube.com/c/CodeWithNoor",
-    yt: "https://www.youtube.com/c/CodeWithNoor",
-    cwn: "https://www.youtube.com/c/CodeWithNoor",
-    code: "https://www.youtube.com/c/CodeWithNoor",
+    youtube: "https://www.youtube.com/@CodeWithNoor",
+    yt: "https://www.youtube.com/@CodeWithNoor",
+    cwn: "https://www.youtube.com/@CodeWithNoor",
+    code: "https://www.youtube.com/@CodeWithNoor",
     python: "https://www.youtube.com/playlist?list=PLaOfjyVFnPmW1sycl5qH3PH_vymkguOq8",
     py: "https://www.youtube.com/playlist?list=PLaOfjyVFnPmW1sycl5qH3PH_vymkguOq8",
     cpp: "https://www.youtube.com/playlist?list=PLaOfjyVFnPmXYSeCeSuitSai8FuM-IacQ",
@@ -41,6 +47,7 @@
     talks: "https://present.bynoor.io",
     slides: "https://present.bynoor.io",
     void: "https://void.bynoor.io",
+    resheh: "https://resheh.com",
     areej: "https://areej.io/",
     hirefound: "https://mohnoor94.github.io/hire-found/",
     "hire-found": "https://mohnoor94.github.io/hire-found/",
@@ -71,31 +78,6 @@
     hr: "https://www.hackerrank.com/moh_noor94",
   };
 
-  const FEATURED_SLUGS = [
-    { slug: "ai-swe", label: "The AI-Augmented Software Engineer talk", url: REDIRECTS["ai-swe"] },
-    { slug: "interview", label: "Cracking the Tech Job Interview", url: REDIRECTS.interview },
-    { slug: "market", label: "Cracking the Tech Job Market", url: REDIRECTS.market },
-    { slug: "present", label: "Present — Talks & slide decks", url: REDIRECTS.present },
-    { slug: "aura", label: "Aura — AI financial intelligence", url: REDIRECTS.aura },
-    { slug: "nebula", label: "Nebula — Startup playbooks", url: REDIRECTS.nebula },
-    { slug: "void", label: "Void — Cosmic zoom experience", url: REDIRECTS.void },
-    { slug: "kit", label: "Technical Interview Prep Kit", url: REDIRECTS.kit },
-    { slug: "youtube", label: "Code with Noor (YouTube)", url: REDIRECTS.youtube },
-    { slug: "python", label: "Python Masterclass (Arabic)", url: REDIRECTS.python },
-    { slug: "cpp", label: "C++ for Beginners (Arabic)", url: REDIRECTS.cpp },
-    { slug: "card", label: "Save contact card (.vcf)", url: REDIRECTS.card },
-    { slug: "linkedin", label: "LinkedIn", url: REDIRECTS.linkedin },
-    { slug: "github", label: "GitHub (@mohnoor94)", url: REDIRECTS.github },
-    { slug: "bynoorio", label: "bynoorio Product Lab", url: REDIRECTS.bynoorio },
-    { slug: "gobanana", label: "GoBanana-io AI Tooling", url: REDIRECTS.gobanana },
-    { slug: "ig", label: "Instagram (@bynoor.io)", url: REDIRECTS.ig },
-    { slug: "x", label: "X (@mohnoor94)", url: REDIRECTS.x },
-    { slug: "email", label: "Direct email", url: REDIRECTS.email },
-    { slug: "book", label: "Book a 30-min conversation", url: REDIRECTS.book },
-    { slug: "site", label: "Full portfolio (bynoor.io)", url: REDIRECTS.site },
-    { slug: "resume", label: "Resume (PDF)", url: REDIRECTS.resume },
-  ];
-
   const normalizeSlug = (pathname) => {
     if (!pathname) return "";
     let decoded = pathname;
@@ -116,8 +98,29 @@
     return { slug, url };
   };
 
+  /** The short link someone most likely meant, or null when nothing is close. */
+  const closestSlug = (typed) => {
+    const distance = (a, b) => {
+      let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 1; i <= a.length; i += 1) {
+        const next = [i];
+        for (let j = 1; j <= b.length; j += 1) {
+          next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        }
+        row = next;
+      }
+      return row[b.length];
+    };
+    if (typed.length < 3 || typed.length > 40) return null;
+    const [best] = Object.keys(REDIRECTS)
+      .filter((slug) => slug.length > 2)
+      .map((slug) => ({ slug, off: distance(typed, slug) }))
+      .sort((a, b) => a.off - b.off);
+    return best.off <= Math.max(1, Math.floor(typed.length / 3)) ? best.slug : null;
+  };
+
   window.NOOR_REDIRECTS = REDIRECTS;
-  window.NOOR_FEATURED_SLUGS = FEATURED_SLUGS;
+  window.closestSlug = closestSlug;
   window.resolveShortSlug = resolveShortSlug;
 
   if (document.documentElement.dataset.redirectPage === "true") {
