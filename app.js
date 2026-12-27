@@ -12,6 +12,7 @@
   const closeShareBtn = document.getElementById("close-share-btn");
   const nativeShareBtn = document.getElementById("native-share-btn");
   const toastEl = document.getElementById("toast");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
@@ -36,10 +37,15 @@
   updateAmmanClock();
   setInterval(updateAmmanClock, 30000);
 
+  // Whatever is on top: the share window when it is open, else the page
+  const front = () => document.querySelector("dialog[open]") || document.body;
+
   // Toast feedback
   let toastTimer = null;
   const showToast = (message) => {
     if (!toastEl) return;
+    // An open dialog covers the page, so the message moves inside it
+    front().appendChild(toastEl);
     toastEl.textContent = message;
     toastEl.hidden = false;
     clearTimeout(toastTimer);
@@ -65,7 +71,7 @@
     textarea.setAttribute("readonly", "");
     textarea.style.position = "fixed";
     textarea.style.opacity = "0";
-    document.body.appendChild(textarea);
+    front().appendChild(textarea);
     textarea.select();
     let ok = false;
     try {
@@ -73,12 +79,12 @@
     } catch (_) {
       ok = false;
     }
-    document.body.removeChild(textarea);
+    textarea.remove();
 
     if (ok) {
       showToast(toastMessage || `Copied ${text}`);
     } else {
-      showToast("Copy unavailable — long-press to copy");
+      showToast("This browser blocks copying");
     }
     return ok;
   };
@@ -127,8 +133,23 @@
     applyFilter(tab.dataset.filter || "all");
   };
 
+  const pick = (tab) => {
+    selectTab(tab);
+    // Tapped from further down: go back to where the list starts
+    const rail = tab.closest(".filter-bar");
+    const list = rail.nextElementSibling;
+    const listTop = sections.find((s) => !s.hidden) || list;
+    const gap = listTop.getBoundingClientRect().top - rail.getBoundingClientRect().bottom;
+    if (gap < 0) window.scrollBy({ top: gap - 24, behavior: "instant" });
+  };
+
   filterTabs.forEach((tab, idx) => {
-    tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("click", () => {
+      // Where the browser can, the cards glide to their new places
+      if (document.startViewTransition && !still) document.startViewTransition(() => pick(tab));
+      else pick(tab);
+    });
+
     tab.addEventListener("keydown", (event) => {
       if (event.key === "ArrowRight") {
         event.preventDefault();
@@ -164,18 +185,14 @@
     const fragment = document.createDocumentFragment();
     window.NOOR_FEATURED_SLUGS.forEach(({ slug, label }) => {
       const li = document.createElement("li");
-      li.className = "shortlink-row";
-
+      
       const info = document.createElement("div");
-      info.className = "shortlink-row__info";
-
+      
       const link = document.createElement("a");
       link.href = `/${slug}`;
-      link.className = "shortlink-row__slug";
       link.textContent = `go.bynoor.io/${slug}`;
 
       const desc = document.createElement("span");
-      desc.className = "shortlink-row__label";
       desc.textContent = label;
 
       info.appendChild(link);
@@ -183,7 +200,6 @@
 
       const copyBtn = document.createElement("button");
       copyBtn.type = "button";
-      copyBtn.className = "shortlink-row__copy";
       copyBtn.textContent = "Copy";
       copyBtn.dataset.copy = `https://go.bynoor.io/${slug}`;
       copyBtn.dataset.toast = `Copied go.bynoor.io/${slug}`;
@@ -204,6 +220,29 @@
     if (!text) return;
     copyText(text, btn.getAttribute("data-toast"));
   });
+
+  // Count bookings and link taps in Analytics
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link || typeof window.gtag !== "function") return;
+    if (link.href.startsWith("https://cal.com/")) window.gtag("event", "book_call", { place: link.dataset.place || "page" });
+    else if (link.hostname !== location.hostname) window.gtag("event", "open_link", { link: link.href });
+  });
+
+  // Each part of a section arrives in reading order, once
+  const parts = Array.from(document.querySelectorAll(".head, .card, .channel, .want, .tile, .closing"));
+  if ("IntersectionObserver" in window && !still) {
+    const seen = new IntersectionObserver((entries) => {
+      entries.filter((entry) => entry.isIntersecting).forEach(({ target }, n) => {
+        target.style.setProperty("--wait", `${n * 70}ms`);
+        target.classList.add("is-in");
+        seen.unobserve(target);
+      });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    parts.forEach((part) => seen.observe(part));
+  } else {
+    parts.forEach((part) => part.classList.add("is-in"));
+  }
 
   // Share & QR bottom sheet dialog
   if (shareDialog && openShareBtn) {
