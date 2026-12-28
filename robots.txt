@@ -1,5 +1,17 @@
-# Search engines and AI assistants are welcome here
+# Search engines and AI assistants are welcome on the homepage.
+# Short-link redirect slugs are excluded from crawling.
 User-agent: *
-Allow: /
+Allow: /$
+Allow: /styles.css
+Allow: /app.js
+Allow: /redirect.js
+Allow: /assets/
+Allow: /favicon
+Allow: /apple-touch-icon.png
+Allow: /android-chrome-
+Allow: /site.webmanifest
+Allow: /llms.txt
+Allow: /sitemap.xml
+Disallow: /
 
 Sitemap: https://go.bynoor.io/sitemap.xml
