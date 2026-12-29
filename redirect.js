@@ -11,6 +11,8 @@
     meet: "https://cal.com/mohammad-noor",
     speak: "https://bynoor.io/speaking/",
     speaking: "https://bynoor.io/speaking/",
+    resume: "https://bynoor.io/resume/",
+    cv: "https://bynoor.io/resume/",
     card: "/noor.vcf",
     vcard: "/noor.vcf",
     contact: "/noor.vcf",
@@ -101,6 +103,7 @@
     { slug: "email", label: "Direct email", url: REDIRECTS.email },
     { slug: "book", label: "Book a free call", url: REDIRECTS.book },
     { slug: "site", label: "Full portfolio (bynoor.io)", url: REDIRECTS.site },
+    { slug: "resume", label: "Ask for my resume", url: REDIRECTS.resume },
   ];
 
   const normalizeSlug = (pathname) => {
