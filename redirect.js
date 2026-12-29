@@ -11,8 +11,6 @@
     meet: "https://cal.com/mohammad-noor",
     speak: "https://bynoor.io/speaking/",
     speaking: "https://bynoor.io/speaking/",
-    resume: "https://bynoor.io/mohammad-noor-abu-khlaif-software-engineer-resume.pdf",
-    cv: "https://bynoor.io/mohammad-noor-abu-khlaif-software-engineer-resume.pdf",
     card: "/noor.vcf",
     vcard: "/noor.vcf",
     contact: "/noor.vcf",
@@ -103,7 +101,6 @@
     { slug: "email", label: "Direct email", url: REDIRECTS.email },
     { slug: "book", label: "Book a free call", url: REDIRECTS.book },
     { slug: "site", label: "Full portfolio (bynoor.io)", url: REDIRECTS.site },
-    { slug: "resume", label: "Resume (PDF)", url: REDIRECTS.resume },
   ];
 
   const normalizeSlug = (pathname) => {
