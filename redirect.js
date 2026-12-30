@@ -89,6 +89,7 @@
     { slug: "aura", label: "Aura — What stock channels agree on", url: REDIRECTS.aura },
     { slug: "nebula", label: "Nebula — Startup playbooks", url: REDIRECTS.nebula },
     { slug: "void", label: "Void — Cosmic zoom experience", url: REDIRECTS.void },
+    { slug: "hirefound", label: "HireFound: career matchmaking brand", url: REDIRECTS.hirefound },
     { slug: "kit", label: "Technical Interview Prep Kit", url: REDIRECTS.kit },
     { slug: "youtube", label: "Code with Noor (YouTube)", url: REDIRECTS.youtube },
     { slug: "python", label: "Python Masterclass (Arabic)", url: REDIRECTS.python },
