@@ -49,8 +49,8 @@
     void: "https://void.bynoor.io",
     resheh: "https://resheh.com",
     areej: "https://areej.io/",
-    hirefound: "https://mohnoor94.github.io/hire-found/",
-    "hire-found": "https://mohnoor94.github.io/hire-found/",
+    hirefound: "https://hirefound.com/",
+    "hire-found": "https://hirefound.com/",
 
     // Social & developer profiles
     linkedin: "https://www.linkedin.com/in/mohnoor94",
